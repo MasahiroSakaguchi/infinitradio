@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Random Radio v0.3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-animate" id="bg"></div>
+
+<div class="player-container">
+    <h1>Infinite Radio</h1>
+    
+    <div id="genre-display">READY</div>
+    <div id="station-info">Tap to explore</div>
+    
+    <button id="next-btn" onclick="exploreRadio()">EXPLORE</button>
+    
+    <div id="status">System Idle</div>
+    <audio id="audio-player"></audio>
+</div>
+
+<button id="refresh-cache" onclick="forceRefreshCache()" title="タグリストを再取得">↻ Update List</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #000;
+    color: #fff;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+/* 動きのある背景 */
+.bg-animate {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #222, #000);
+    z-index: -1;
+}
+/* 再生中に背景を少し明るくするアニメーション用クラス */
+.bg-playing {
+    animation: pulseBG 4s infinite alternate;
+}
+@keyframes pulseBG {
+    0% { background: radial-gradient(circle at center, #333, #000); }
+    100% { background: radial-gradient(circle at center, #1a1a1a, #000); }
+}
+
+.player-container {
+    position: relative;
+    z-index: 10;
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 400px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+h1 { 
+    margin: 0; 
+    font-size: 0.8rem; 
+    color: #666; 
+    letter-spacing: 3px; 
+    text-transform: uppercase; 
+}
+
+#genre-display {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 1.5rem 0 0.5rem 0;
+    background: linear-gradient(to right, #fff, #999);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    min-height: 1.2em;
+    word-wrap: break-word;
+    line-height: 1.1;
+}
+
+#station-info {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    color: #888;
+    min-height: 1.5em;
+    font-weight: 300;
+}
+
+button {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    box-shadow: 0 5px 20px rgba(255,255,255,0.1);
+}
+button:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 5px 30px rgba(255,255,255,0.3); 
+}
+button:active { transform: scale(0.95); }
+button:disabled { 
+    opacity: 0.5; 
+    cursor: wait; 
+    transform: none;
+    background: #555;
+    color: #888;
+}
+
+#status {
+    margin-top: 20px;
+    font-size: 0.75rem;
+    color: #555;
+    font-family: monospace;
+}
+
+/* 画面右下にキャッシュ更新ボタンをこっそり配置 */
+#refresh-cache {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 0.7rem;
+    cursor: pointer;
+    padding: 5px;
+}
+#refresh-cache:hover { color: #fff; }
